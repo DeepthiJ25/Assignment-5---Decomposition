@@ -1,0 +1,78 @@
+---
+title: "Decomposition Assignment"
+author: "Deepthi JahanMohan"
+output: html_document
+---
+
+```{r}
+library(fpp2)
+library(TTR)
+
+NetflixData_us <- read.csv("NetflixData.csv")
+head(NetflixData_us)
+plot(NetflixData_us)
+```
+
+plot(NetflixData_us)
+```{r}
+ts_netflixdata <- ts(NetflixData_us$revenues_USD_thousands, frequency = 4)
+```
+ts_netflixdata <- ts(NetflixData_us$revenues_USD_thousands, frequency = 4)
+
+```{r}
+stl_decompnetflix <- stl(ts_netflixdata,s.window = "periodic")
+```
+
+stl_decompnetflix <- stl(ts_netflixdata,s.window = "periodic")
+```{r}
+plot(stl_decompnetflix)
+```
+plot(stl_decompnetflix)
+
+```{r}
+attributes(stl_decompnetflix)
+```
+attributes(stl_decompnetflix)
+
+```{r}
+seasadj(stl_decompnetflix)
+```
+seasadj(stl_decompnetflix)
+
+```{r}
+plot(ts_netflixdata)
+lines(seasadj(stl_decompnetflix), col = "red")
+```
+lines(seasadj(stl_decompnetflix), col = "red")
+
+```{r}
+fr_stl <- forecast(stl_decompnetflix)
+fr_stl <- forecast(stl_decompnetflix, h=10)
+fr_stl
+plot(fr_stl)
+```
+
+plot(fr_stl)
+```{r}
+decomp_netflix <- decompose(ts_netflixdata)
+```
+decomp_netflix <- decompose(ts_netflixdata)
+
+```{r}
+attributes(decomp_netflix)
+seasadj(decomp_netflix)
+```
+seasadj(decomp_netflix)
+
+```{r}
+plot(decomp_netflix)
+```
+
+plot(decomp_netflix)
+```{r}
+plot(decomp_netflix)
+lines(seasadj(decomp_netflix), col = "blue")
+```
+lines(seasadj(decomp_netflix), col = "blue")
+
+```{r}
